@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/manual/
+data/raw/manual/*
+!data/raw/manual/.gitkeep
