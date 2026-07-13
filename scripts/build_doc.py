@@ -7,6 +7,7 @@ Investment Recommendation.
 from pathlib import Path
 
 from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -15,6 +16,18 @@ OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
 
 DARK = RGBColor(0x1A, 0x1A, 0x1A)
 GRAY = RGBColor(0x6E, 0x6E, 0x6E)
+RED = RGBColor(0xB0, 0x2A, 0x2A)
+GREEN = RGBColor(0x1B, 0x7A, 0x2E)
+HEADER_SHADE = "2F2F2F"
+ROW_SHADE_ALT = "F2F2F2"
+
+# Real, current, sourced (Yahoo Finance analyst-consensus aggregation) —
+# NOT derived from the H-1B signal. Captured 2026-07-13.
+PRICE_DATA = {
+    "PINS": {"price": 22.60, "target": 27.78, "analysts": 35, "rec": "Buy"},
+    "META": {"price": 656.73, "target": 828.34, "analysts": 58, "rec": "Strong Buy"},
+    "ADBE": {"price": 230.61, "target": 272.48, "analysts": 33, "rec": "Hold"},
+}
 
 
 def add_run(paragraph, text, bold=False, italic=False, size=8.0, color=None, font="Calibri"):
@@ -67,10 +80,10 @@ def build():
     section = doc.sections[0]
     section.page_width = Inches(8.5)
     section.page_height = Inches(11)
-    section.top_margin = Inches(0.25)
-    section.bottom_margin = Inches(0.25)
-    section.left_margin = Inches(0.45)
-    section.right_margin = Inches(0.45)
+    section.top_margin = Inches(0.16)
+    section.bottom_margin = Inches(0.16)
+    section.left_margin = Inches(0.4)
+    section.right_margin = Inches(0.4)
 
     doc.styles["Normal"].font.name = "Calibri"
     doc.styles["Normal"].font.size = Pt(8.0)
@@ -107,7 +120,7 @@ def build():
         "actually redirecting its hiring investment, ahead of (or alongside) its own public AI narrative? "
         "This uses free, official Dept. of Labor disclosure data that nobody currently mines for filing-"
         "velocity or mix-shift signals — most existing tools built on this data are static lookup/search "
-        "sites, not longitudinal analysis.", size=8.0)
+        "sites, not longitudinal analysis.", size=7.6)
 
     # 2. ALT DATA SOURCE
     section_heading(doc, "2. ALT DATA SOURCE")
@@ -133,7 +146,7 @@ def build():
         "OR official SOC occupational codes (Data Scientists; Computer and Information Research Scientists). "
         "Signal = AI-flagged filings as a SHARE of each company's total filings per quarter — share matters "
         "more than raw count, which is dominated by whoever files the most H-1Bs overall (Amazon, Cognizant).",
-        size=7.7)
+        size=7.4)
 
     # 4. ACTIONABLE INSIGHTS
     section_heading(doc, "4. ACTIONABLE INSIGHTS", space_before=3)
@@ -147,7 +160,14 @@ def build():
         "initial break, an honest gap rather than a forced narrative. Meta is the cleaner confirming case: "
         "share rose steadily to a 23.4% peak in Q3 FY2025, matching a well-documented, publicized AI recruiting "
         "spree for “Meta Superintelligence Labs,” then fell back exactly when Meta's August 2025 hiring freeze "
-        "was reported. Adobe shows a noisier, less directional pattern — a useful contrast case.", size=7.7)
+        "was reported. Adobe shows a noisier, less directional pattern — a useful contrast case.", size=7.4)
+    body_paragraph(doc,
+        "Does this predict price? Tested directly: pooled across all 261 companies with meaningful filing "
+        "volume (~4,000 company-quarters), the correlation between a quarter's AI-hiring share and the "
+        "FOLLOWING quarter's stock return is 0.05 — statistically indistinguishable from zero. This is a "
+        "strategy/mix-shift monitor, not a validated quantitative price-timing signal. Per-company "
+        "correlations for Pinterest (0.14), Meta (0.11), Adobe (0.20) are directionally positive but each "
+        "rests on only 16 quarterly observations — nowhere near enough to trust individually.", size=7.4)
 
     # 5. BUSINESS IMPACT
     section_heading(doc, "5. BUSINESS IMPACT", space_before=3)
@@ -156,21 +176,67 @@ def build():
         "redirecting hiring investment toward AI/ML (Pinterest, Meta) versus which show noisy, non-"
         "directional patterns (Adobe) — and, because it updates quarterly from a public filing, it can catch "
         "a mix shift (or reversal, like Meta's August 2025 freeze) before it's explicitly discussed on an "
-        "earnings call.", size=8.0)
+        "earnings call.", size=7.6)
 
     # 6. INVESTMENT RECOMMENDATION
     section_heading(doc, "6. INVESTMENT RECOMMENDATION", space_before=3)
-    bullet(doc, "CONSTRUCTIVE, thematic — Pinterest (PINS)", "the multi-year AI-hiring mix shift is real, "
-           "durable, and confirmed against actual product launches (Performance+) and restructuring — but "
-           "given the exact Q4 2023 trigger isn't identified, treat this as confirmation of an ongoing "
-           "strategy shift, not a timing signal for a specific catalyst.")
-    bullet(doc, "MONITOR for reversal — Meta (META)", "the filing data already reflects the August 2025 AI "
-           "hiring freeze reported in the press; watch whether the mix-share stabilizes or continues declining "
-           "in upcoming quarters as a real-time read on whether Meta's AI-hiring pullback is temporary or "
-           "structural, ahead of it being addressed directly on an earnings call.")
-    bullet(doc, "NO POSITION, insufficient signal — Adobe (ADBE) and the broader basket", "AI-filing share is "
-           "noisy quarter to quarter with no clear directional trend; extend this to more quarters and layer "
-           "in wage-growth data before treating any single quarter's spike as meaningful.")
+    body_paragraph(doc,
+        "This signal has NOT been shown to predict returns (see the correlation check above) — the calls "
+        "below are strategy-confirmation reads, not price targets derived from this data. Price/consensus "
+        "figures are real and current, sourced from analyst-consensus aggregation (Yahoo Finance), not "
+        "calculated from the H-1B signal.", size=7.6)
+
+    col_widths = [0.7, 0.75, 1.15, 1.1, 1.55, 1.9]
+    headers = ["Ticker", "Price", "Consensus Tgt", "Analyst View", "Signal Read", "Entry / Exit Trigger"]
+    rows = [
+        ("PINS", "$22.60", "$27.78 (+23%)", "Buy, 35 analysts", "Durable — confirmed\n(10+ qtrs sustained >36%)",
+         "Entry already confirmed. Exit watch: 2 straight qtrs back below ~20%"),
+        ("META", "$656.73", "$828.34 (+26%)", "Strong Buy, 58 analysts", "Reversing\n(peak 23.4%→~10%)",
+         "Exit already triggered per data. Re-entry watch: 2 straight qtrs back above ~18%"),
+        ("ADBE", "$230.61", "$272.48 (+18%)", "Hold, 33 analysts", "No clear trend\n(noisy, 8-26% range)",
+         "No signal-based trigger — insufficient directional evidence either way"),
+    ]
+
+    table = doc.add_table(rows=1 + len(rows), cols=len(headers))
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.style = "Table Grid"
+    table.autofit = False
+    for i, cell in enumerate(table.rows[0].cells):
+        cell.width = Inches(col_widths[i])
+        tc_pr = cell._tc.get_or_add_tcPr()
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), HEADER_SHADE)
+        tc_pr.append(shd)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = Pt(0)
+        add_run(p, headers[i], bold=True, size=7.0, color=RGBColor(0xFF, 0xFF, 0xFF))
+
+    for r, row_data in enumerate(rows, start=1):
+        shade = ROW_SHADE_ALT if r % 2 == 0 else "FFFFFF"
+        for c, value in enumerate(row_data):
+            cell = table.rows[r].cells[c]
+            cell.width = Inches(col_widths[c])
+            tc_pr = cell._tc.get_or_add_tcPr()
+            shd = OxmlElement("w:shd")
+            shd.set(qn("w:val"), "clear")
+            shd.set(qn("w:color"), "auto")
+            shd.set(qn("w:fill"), shade)
+            tc_pr.append(shd)
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 0.95
+            if c == 0:
+                add_run(p, value, bold=True, size=6.8)
+            else:
+                add_run(p, value, size=6.5)
+
+    body_paragraph(doc,
+        "Bottom line: treat the entry/exit triggers as confirmation of a strategic hiring shift, not a "
+        "trade-timing tool — no version of this data has been shown to lead stock price. The price/consensus "
+        "columns are context for sizing conviction (e.g. Meta's Strong Buy/58-analyst consensus is a stronger "
+        "backdrop than Adobe's Hold), not outputs of the alt-data model itself.", size=7.4, space_after=0)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUTPUT_DIR / "h1b_ai_hiring_one_pager.docx"

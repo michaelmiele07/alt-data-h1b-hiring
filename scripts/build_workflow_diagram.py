@@ -26,7 +26,7 @@ STEPS = [
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(7.4, 1.4), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.4, 1.15), dpi=200)
     ax.set_xlim(0, len(STEPS))
     ax.set_ylim(0, 1)
     ax.axis("off")

@@ -30,7 +30,7 @@ COMPANIES = [
 def main():
     df = pd.read_csv(PROCESSED_DIR / "ai_hiring_signal.csv")
 
-    fig, ax = plt.subplots(figsize=(7.2, 2.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.2, 2.15), dpi=200)
     for ticker, label, color in COMPANIES:
         sub = df[df["ticker"] == ticker].sort_values("fiscal_period")
         ax.plot(sub["fiscal_period"], sub["ai_share"] * 100, label=label,
