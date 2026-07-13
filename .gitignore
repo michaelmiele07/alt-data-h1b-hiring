@@ -7,3 +7,5 @@ data/raw/*
 !data/raw/manual/
 data/raw/manual/*
 !data/raw/manual/.gitkeep
+data/processed/lca_certified_normalized.csv
+data/processed/lca_matched.csv
