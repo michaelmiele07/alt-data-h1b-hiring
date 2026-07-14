@@ -76,8 +76,8 @@ def main():
     meta = df[df["ticker"] == "META"].sort_values("fiscal_period").reset_index(drop=True)
     q3_2025_idx = meta[meta["fiscal_period"] == "2025-Q3"].index
     if len(q3_2025_idx):
-        ax.annotate("MSL recruiting\nspree peaks, then\nAug'25 hiring freeze", xy=(q3_2025_idx[0], meta.loc[q3_2025_idx[0], "ai_share"] * 100),
-                    xytext=(q3_2025_idx[0] - 6, 35), fontsize=6, color=INK_SECONDARY,
+        ax.annotate("MSL recruiting spree\npeaks, then Aug'25\nhiring freeze", xy=(q3_2025_idx[0], meta.loc[q3_2025_idx[0], "ai_share"] * 100),
+                    xytext=(q3_2025_idx[0] - 5, 57), fontsize=6, color=INK_SECONDARY,
                     arrowprops=dict(arrowstyle="->", color=SLOT_BLUE, lw=0.9))
 
     tick_positions = range(0, len(pins), 2)

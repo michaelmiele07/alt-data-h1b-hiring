@@ -49,3 +49,30 @@ Per explicit request to dig deeper before accepting a flat null result at face v
 
 ## Bottom line (round 2)
 Every refinement (excess returns, size segmentation, wage growth, earnings surprise) confirms the same honest conclusion: this signal has no demonstrated quantitative relationship with subsequent stock performance or earnings execution, by any reasonable test. It remains a genuine, validated qualitative strategy-shift monitor (Pinterest, Meta, and now FedEx as a plausible-but-unconfirmed case) — not a quantitative trading factor.
+
+---
+
+# Round 3: validating the next 6 breakout candidates (2026-07-14)
+
+Widened validation beyond the original top-25-by-volume set to the next 6 sharpest breakouts surfaced by `scan_breakouts.py` (all N≥18 filings, to avoid pure small-N noise). Researched via WebSearch against primary sources (earnings calls, SEC 8-Ks, contemporaneous news). Fiscal-quarter labels use this project's DOL-FY convention (Q1=Oct-Dec prior year, Q2=Jan-Mar, Q3=Apr-Jun, Q4=Jul-Sep) — NOT each company's own fiscal calendar.
+
+## Dropbox (DBX) — CONFIRMED. AI-share 8.9%→34.8% in fiscal Q3 2024 (calendar Apr-Jun 2024), n=23.
+Dropbox's Q2 2024 earnings call (reported Aug 2024, covering the Apr-Jun quarter) discussed active beta expansion of Dash, its AI-powered universal search product — improving search-success-rate and engagement metrics in that exact window. Clean, well-timed match.
+
+## GoDaddy (GDDY) — CONFIRMED. AI-share 0%→23.1% in fiscal Q2 2024 (calendar Jan-Mar 2024), n=26.
+GoDaddy Airo, an AI-driven "idea to online in minutes" product, began rolling out to GoDaddy's existing 21M-customer base in March 2024 — inside the exact breakout quarter. Clean, well-timed match.
+
+## Reddit (RDDT) — PLAUSIBLE, with a real caveat. AI-share 25%→50% in fiscal Q2 2024 (calendar Jan-Mar 2024), n=18 (prior quarter n=8).
+Google's $60M/year deal to license Reddit content for AI training was reported Feb 21, 2024 — squarely inside the quarter, and it plausibly drove real engineering/ML investment (site search, data infrastructure). But Reddit also filed for its IPO the next day (Feb 22, 2024) and went public Mar 21, 2024, in the same quarter — a broad pre-IPO hiring surge across all functions is a real confound, and the tiny prior-quarter base (8 filings) makes the share swing statistically fragile. Reported as plausible, not clean.
+
+## Zoom (ZM) — PLAUSIBLE, adjacent-quarter timing. AI-share 13.4%→35% in fiscal Q4 2025 (calendar Jul-Sep 2025), n=20.
+Zoom's own fiscal year starts in February, so its fiscal Q3 FY2026 covers Aug-Oct 2025 — one month later than this project's Jul-Sep breakout window. AI Companion 3.0 and an "AI-first system of action" strategy were announced on that Nov 2025 earnings call. Directionally consistent (hiring ahead of an adjacent-quarter product announcement) but not an exact-quarter match.
+
+## Teladoc (TDOC) — UNCONFIRMED. AI-share 0%→23.5% in fiscal Q2 2025 (calendar Jan-Mar 2025), n=34.
+No AI product or initiative announcement found in this exact window. Teladoc's documented AI moments — a fall-risk-prediction pilot (2024) and the "Clarity" hospital-safety platform (Oct 2025) — fall well outside this quarter. Reported honestly as a filing-mix shift with no confirmable public catalyst.
+
+## Airbnb (ABNB) — UNCONFIRMED. AI-share 4.9%→26.1% in fiscal Q4 2024 (calendar Jul-Sep 2024), n=46.
+The Nov 7, 2024 earnings call covering this quarter discussed general product-development investment growth but no AI-specific initiative. Airbnb's major AI moves (CTO hire from Meta, AI-native search, majority-AI-written code) are all 2025-2026 news, well after this breakout quarter. No confirmable catalyst.
+
+## Bottom line (round 3)
+2 of 6 additional candidates (Dropbox, GoDaddy) check out as cleanly as Meta — added to the main recommendation table. 2 more (Reddit, Zoom) are plausible but carry a real confound or timing gap — reported honestly rather than oversold. 2 (Teladoc, Airbnb) have no confirmable catalyst — reported as unconfirmed rather than dropped, consistent with this project's honest-null standard.
