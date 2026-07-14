@@ -27,6 +27,7 @@ PRICE_DATA = {
     "PINS": {"price": 22.60, "target": 27.78, "analysts": 35, "rec": "Buy"},
     "META": {"price": 656.73, "target": 828.34, "analysts": 58, "rec": "Strong Buy"},
     "ADBE": {"price": 230.61, "target": 272.48, "analysts": 33, "rec": "Hold"},
+    "FDX": {"price": 313.74, "target": 350.99, "analysts": 24, "rec": "Buy"},
 }
 
 
@@ -162,12 +163,23 @@ def build():
         "spree for “Meta Superintelligence Labs,” then fell back exactly when Meta's August 2025 hiring freeze "
         "was reported. Adobe shows a noisier, less directional pattern — a useful contrast case.", size=7.4)
     body_paragraph(doc,
-        "Does this predict price? Tested directly: pooled across all 261 companies with meaningful filing "
-        "volume (~4,000 company-quarters), the correlation between a quarter's AI-hiring share and the "
-        "FOLLOWING quarter's stock return is 0.05 — statistically indistinguishable from zero. This is a "
-        "strategy/mix-shift monitor, not a validated quantitative price-timing signal. Per-company "
-        "correlations for Pinterest (0.14), Meta (0.11), Adobe (0.20) are directionally positive but each "
-        "rests on only 16 quarterly observations — nowhere near enough to trust individually.", size=7.4)
+        "Beyond the top 25 filers by volume: scanning all 2,009 matched companies for the sharpest AI-hiring-"
+        "share breakouts (not just the biggest absolute filers) surfaced FedEx — AI-share jumped from 7.3% to "
+        "44.2% in fiscal Q4 2024 on a base of 52 filings, large enough to not be pure small-sample noise. Real, "
+        "dated catalysts coincide (FedEx Surround AI platform launched Aug 20 2024; the Nimble AI-robotics "
+        "alliance announced Sept 5 2024) but no FedEx statement directly ties the H-1B mix shift to them — "
+        "plausible and well-timed, not confirmed, unlike Meta's cleaner match.", size=7.4)
+    body_paragraph(doc,
+        "Does this predict price? Tested rigorously, not just once: pooled across 261 companies (~4,000 "
+        "company-quarters), the RAW-return correlation (r=0.05) looked technically “significant” (p=0.002) "
+        "purely from enormous sample size — but after subtracting the S&P 500's return over the same window "
+        "(isolating company-specific performance), it collapses to r=0.006, p=0.688: NOT significant. That "
+        "“significant” result was market beta, not a real signal. Splitting by market cap (Small/Mid, Large, "
+        "Mega) finds no tier with a real relationship either (p=0.21, 0.13, 0.15). AI-role WAGE growth as an "
+        "alternate signal: also null (r=0.006, p=0.76). Tested against EARNINGS SURPRISE instead of price "
+        "(real consensus-vs-actual EPS data, top 50 filers, n=838): also null (r=-0.003, p=0.94). Every "
+        "reasonable refinement of this test says the same thing: no demonstrated quantitative relationship "
+        "with price OR earnings execution, by any angle tried.", size=7.3)
 
     # 5. BUSINESS IMPACT
     section_heading(doc, "5. BUSINESS IMPACT", space_before=3)
@@ -178,7 +190,8 @@ def build():
         "a mix shift (or reversal, like Meta's August 2025 freeze) before it's explicitly discussed on an "
         "earnings call.", size=7.6)
 
-    # 6. INVESTMENT RECOMMENDATION
+    # 6. INVESTMENT RECOMMENDATION (starts on its own page so the table doesn't split awkwardly)
+    doc.add_page_break()
     section_heading(doc, "6. INVESTMENT RECOMMENDATION", space_before=3)
     body_paragraph(doc,
         "This signal has NOT been shown to predict returns (see the correlation check above) — the calls "
@@ -195,6 +208,8 @@ def build():
          "Exit already triggered per data. Re-entry watch: 2 straight qtrs back above ~18%"),
         ("ADBE", "$230.61", "$272.48 (+18%)", "Hold, 33 analysts", "No clear trend\n(noisy, 8-26% range)",
          "No signal-based trigger — insufficient directional evidence either way"),
+        ("FDX", "$313.74", "$350.99 (+12%)", "Buy, 24 analysts", "New breakout\n(unconfirmed cause, n=52)",
+         "Watch next 1-2 qtrs: sustained >30% share = confirms; reversion = likely noise"),
     ]
 
     table = doc.add_table(rows=1 + len(rows), cols=len(headers))
