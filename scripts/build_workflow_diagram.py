@@ -10,10 +10,11 @@ from matplotlib.patches import FancyBboxPatch
 
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
 
-DARK = "#1A1A1A"
-GRAY = "#6E6E6E"
-BOX_FILL = "#F2F2F2"
-ACCENT = "#1F4E8C"
+DARK = "#0b0b0b"
+GRAY = "#52514e"
+BOX_FILL = "#fcfcfb"
+BOX_BORDER = "#c3c2b7"
+ACCENT = "#2a78d6"
 
 STEPS = [
     ("RAW SOURCES", "DOL OFLC quarterly LCA\ndisclosure files\n(17 quarters, FY22-FY26)"),
@@ -37,7 +38,7 @@ def main():
         box = FancyBboxPatch(
             (cx - box_w / 2, 0.5 - box_h / 2), box_w, box_h,
             boxstyle="round,pad=0.02,rounding_size=0.03",
-            linewidth=1.1, edgecolor=ACCENT if title in ("SIGNAL", "OUTPUT") else GRAY,
+            linewidth=1.1, edgecolor=ACCENT if title in ("SIGNAL", "OUTPUT") else BOX_BORDER,
             facecolor=BOX_FILL,
         )
         ax.add_patch(box)
