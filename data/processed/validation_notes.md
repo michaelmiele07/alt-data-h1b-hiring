@@ -22,5 +22,30 @@ Researched via WebSearch/WebFetch against primary sources. Captured 2026-07-13.
 
 **Assessment:** Strong, well-documented match — the LCA data's Q3 2025 peak and subsequent decline track almost exactly with the reported hiring spree and August 2025 freeze/reorg. This is the cleaner of the two confirming cases.
 
-## Bottom line
+## Bottom line (round 1)
 2 of 2 deeply-checked companies show real-world alignment, though at different confidence levels: Meta's is a precise, well-timed match; Pinterest's confirms the multi-year direction but not the exact trigger quarter. Both are reported honestly in the final deliverable rather than smoothing over the Pinterest nuance.
+
+---
+
+# Round 2: robustness checks + breakout scan (2026-07-13, later same day)
+
+## FedEx (FDX) — surfaced by scanning all 2,009 matched companies (not just the top 25 by volume) for the sharpest AI-hiring-share breakouts. AI-share jumped from 7.3% to 44.2% in fiscal Q4 2024 (calendar Jul-Sep 2024), on a base of 52 total filings — large enough to not be pure small-N noise.
+
+**Confirmed facts:**
+- FedEx Surround® (AI/ML supply-chain monitoring platform) launched Aug 20, 2024.
+- FedEx-Nimble alliance (AI-robotics/autonomous fulfillment, equity investment) announced Sept 5, 2024; FedEx later led Nimble's $106M Series C (Oct 23, 2024, $1B valuation).
+- Q1 FY2025 earnings call (Sept 19, 2024): CEO Raj Subramaniam discussed AI-enabled capacity-alignment tools and generative-AI exploration as part of the DRIVE cost program — incremental commentary, not a new-initiative announcement.
+
+**Assessment:** Real, dated, primary-sourced catalysts (Surround, Nimble) coincide with the exact quarter of the filing-mix shift — but no FedEx statement directly links the H-1B title-mix change to these initiatives. The connection is plausible and well-timed, not confirmed. Reported as such, not as a clean causal match like Meta.
+
+## Statistical robustness checks on the core price-correlation finding
+
+Per explicit request to dig deeper before accepting a flat null result at face value, ran four additional tests:
+
+1. **Excess (market-adjusted) returns**: the original RAW-return correlation (r=0.05) was technically "significant" (p=0.002) purely because of enormous sample size (n=3979) — but after subtracting the SPY return over the same window (isolating company-specific performance from broad market moves), the correlation collapses to r=0.006, p=0.688, NOT significant. The original "significant" result was market-beta, not a real company-specific signal.
+2. **Market-cap segmentation**: split the panel into Small/Mid (<$10B), Large ($10-200B), Mega (>$200B) tiers. None show a significant relationship (p=0.211, 0.133, 0.154 respectively) — the null result isn't hiding a real small-cap effect.
+3. **Wage growth as an alternate signal**: AI-role wage QoQ growth vs excess forward return: r=0.006, p=0.764 — also null.
+4. **Earnings surprise (not price)**: tested AI-hiring share against the following quarter's EPS surprise % (real consensus-vs-actual data via yfinance, top 50 companies by filing volume, n=838): r=-0.003, p=0.942 — also null.
+
+## Bottom line (round 2)
+Every refinement (excess returns, size segmentation, wage growth, earnings surprise) confirms the same honest conclusion: this signal has no demonstrated quantitative relationship with subsequent stock performance or earnings execution, by any reasonable test. It remains a genuine, validated qualitative strategy-shift monitor (Pinterest, Meta, and now FedEx as a plausible-but-unconfirmed case) — not a quantitative trading factor.
