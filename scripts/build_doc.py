@@ -226,7 +226,7 @@ def build():
         "Tested whether a company's H-1B filing mix — the share going to AI/ML job titles — predicts "
         "stock returns. Across 6 independent tests, the answer is consistently no.",
         "What it IS good for: surfacing AI-hiring pivots that never make headlines — the hiring mix itself "
-        "is disclosed nowhere else. Six cases inside, checked against primary sources, reported honestly "
+        "is disclosed nowhere else. Nine companies checked against primary sources, reported honestly "
         "including where the story falls short.",
     ])
 
@@ -278,7 +278,7 @@ def build():
 
     # 4. ACTIONABLE INSIGHTS
     section_heading(doc, "4. ACTIONABLE INSIGHTS", space_before=3)
-    add_centered_picture(doc, OUTPUT_DIR / "chart_ai_hiring_trend.png", Inches(6.8))
+    add_centered_picture(doc, OUTPUT_DIR / "chart_ai_hiring_trend.png", Inches(7.3))
     body_paragraph(doc,
         "Pinterest is the standout: AI-filing share jumped from ~5-10% to a sustained 36-54% starting Q4 "
         "FY2023 and never fell back — the most durable shift found. This aligns with CEO Bill Ready's "
@@ -331,13 +331,12 @@ def build():
         size=8.2)
 
     # 6. INVESTMENT RECOMMENDATION
-    section_heading(doc, "6. INVESTMENT RECOMMENDATION", space_before=3)
+    section_heading(doc, "6. INVESTMENT RECOMMENDATION — RUN AS A MONITOR, NOT A TRADE SIGNAL", space_before=3)
     body_paragraph(doc,
-        "This signal has NOT been shown to predict returns (Section 4) — the reads below are strategy-"
-        "confirmation, not price targets. Price/consensus are real, current, from analyst-consensus "
-        "aggregation (Yahoo Finance), not calculated from the H-1B signal. The trigger column describes "
-        "changes in AI-hiring-mix share — a filing-behavior threshold, NOT a price level — so it's a "
-        "conviction check, never a timing tool.", size=8.0)
+        "The reads below are strategy-confirmation, not price targets — Section 4 shows this signal does "
+        "not predict returns. Price/consensus are real and current from analyst-consensus aggregation "
+        "(Yahoo Finance), not calculated from the H-1B signal. The trigger column is a filing-behavior "
+        "threshold (AI share of the company's own filings), NOT a price level.", size=8.0)
 
     col_widths = [0.55, 0.65, 1.0, 1.55, 1.35, 2.15]
     headers = ["Ticker", "Price", "Consensus Tgt", "Analyst View", "Signal Read", "Hiring-Mix Trigger (not a price signal)"]
