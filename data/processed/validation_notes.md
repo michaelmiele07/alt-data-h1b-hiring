@@ -76,3 +76,17 @@ The Nov 7, 2024 earnings call covering this quarter discussed general product-de
 
 ## Bottom line (round 3)
 2 of 6 additional candidates (Dropbox, GoDaddy) check out as cleanly as Meta — added to the main recommendation table. 2 more (Reddit, Zoom) are plausible but carry a real confound or timing gap — reported honestly rather than oversold. 2 (Teladoc, Airbnb) have no confirmable catalyst — reported as unconfirmed rather than dropped, consistent with this project's honest-null standard.
+
+---
+
+# Round 4: pre-review hardening (2026-07-16)
+
+Improvements made in response to a "would this survive a hedge-fund reader" self-review:
+
+1. **Publication lag quantified**: OFLC posts each quarter's disclosure file ~5-7 weeks after quarter end (verified against actual release dates: Apr-Jun 2025 file posted Aug 15, 2025; Oct-Dec 2025 file posted early Feb 2026). Added to Section 2 and used to honestly re-frame Business Impact: for heavily covered mega-caps the news LEADS the data (Meta's freeze was reported Aug 21, 2025, ~3 months before filings would show it), while the edge is in under-covered shifts (Pinterest's Oct-Dec 2023 break was visible in filings by ~Feb 2024, ~8 months before Performance+ launched and ~12 months before the "transformative year" call).
+
+2. **Breakout-screen false-positive base rate measured** (`test_breakout_false_positives.py`): the screen flags 46 companies with a max eligible share-jump ≥20 points. A null model where no company ever changes its mix (each quarter's AI count = Binomial(total filings, company's pooled long-run AI share); identical volumes and ≥8-filing eligibility rule; 500 sims, seed 42) produces mean 27.9 flags (sd 4.5, 5th-95th pct 21-36). So ~60% of screen hits are expected to be pure noise — quantitatively justifying the mandatory primary-source validation step, and consistent with 2 of 6 researched candidates coming back unconfirmed.
+
+3. **Language calibration**: "confirmed catalyst" (Dropbox, GoDaddy) softened to "coincident catalyst" — timing alignment is not causal proof. Also fixed a miscount in Section 4 ("Three more" preceding four names).
+
+4. Byline placeholder replaced with real contact details.

@@ -56,11 +56,11 @@ COMPANIES = [
          trigger="Watch next 1-2 qtrs: sustained >30% share confirms; reversion = noise.",
          tint=TINT_NEUTRAL),
     dict(ticker="DBX", price="$29.97", target="$26.17 (-13%)", analysts="6 analysts, no consensus rating",
-         signal="New breakout\n(confirmed catalyst, n=23)",
+         signal="New breakout\n(coincident catalyst, n=23)",
          trigger="Watch next 1-2 qtrs: sustained >30% share confirms; reversion = noise.",
          tint=TINT_NEUTRAL),
     dict(ticker="GDDY", price="$91.51", target="$112.14 (+23%)", analysts="14 analysts, no consensus rating",
-         signal="New breakout\n(confirmed catalyst, n=26)",
+         signal="New breakout\n(coincident catalyst, n=26)",
          trigger="Watch next 1-2 qtrs: sustained >20% share confirms; reversion = noise.",
          tint=TINT_NEUTRAL),
 ]
@@ -218,15 +218,16 @@ def build():
     byline.paragraph_format.space_after = Pt(5)
     add_run(byline,
             "Alternative Data Case Study  |  DOL OFLC H-1B/LCA Disclosure Data  |  "
-            "[Your Name] • [email] • [phone]",
+            "Michael Miele • michaelmiele07@gmail.com",
             italic=True, size=8.6, color=INK_MUTED)
 
     # Executive summary callout
     bordered_box(doc, [
         "Tested whether a company's H-1B filing mix — the share going to AI/ML job titles — predicts "
         "stock returns. Across 6 independent tests, the answer is consistently no.",
-        "What it IS good for: catching real AI-hiring pivots before an earnings call. Six cases inside, "
-        "checked against primary sources, reported honestly including where the story falls short.",
+        "What it IS good for: surfacing AI-hiring pivots that never make headlines — the hiring mix itself "
+        "is disclosed nowhere else. Six cases inside, checked against primary sources, reported honestly "
+        "including where the story falls short.",
     ])
 
     p = doc.add_paragraph()
@@ -259,6 +260,9 @@ def build():
            "protection) but allows plain, undisguised requests — this fetcher deliberately sends none.")
     bullet(doc, "SEC EDGAR company registry", "10,408 public companies, used to match LCA employer names to "
            "tickers (reused from a prior WARN-notice project).")
+    bullet(doc, "Publication lag", "OFLC posts each quarter's file ~5-7 weeks after quarter end (e.g. the "
+           "Apr-Jun 2025 file posted Aug 15, 2025) — every claim below about \"catching\" a shift is net of "
+           "this lag.")
 
     # 3. METHODOLOGY / MODELS
     section_heading(doc, "3. METHODOLOGY / MODELS", space_before=3)
@@ -285,11 +289,11 @@ def build():
         "hiring freeze was reported. Adobe is a noisy, non-directional contrast case.", size=7.9)
     body_paragraph(doc,
         "Scanning all 2,009 matched companies (not just the top 25 by volume) for the sharpest breakouts "
-        "surfaced five more candidates. Two check out cleanly against primary sources on the exact breakout "
-        "quarter: FedEx (Surround AI platform, Aug 2024; Nimble robotics alliance, Sept 2024) and, newly "
-        "added here, Dropbox (Dash AI search beta, Q2 2024) and GoDaddy (Airo AI site-builder rollout, "
-        "Q1 2024). Three more — Reddit, Zoom, Teladoc, Airbnb — were plausible-at-best or unconfirmed; full "
-        "detail in the Appendix.", size=7.9)
+        "surfaced more candidates. Three have dated, primary-sourced catalysts in the exact breakout "
+        "quarter — FedEx (Surround AI platform, Aug 2024; Nimble robotics alliance, Sept 2024), Dropbox "
+        "(Dash AI search beta, Q2 2024), and GoDaddy (Airo AI site-builder rollout, Q1 2024) — coincident "
+        "and well-timed, though timing alignment is not causal proof. Four more — Reddit, Zoom, Teladoc, "
+        "Airbnb — were plausible-at-best or unconfirmed; full detail in the Appendix.", size=7.9)
 
     doc.add_page_break()
 
@@ -318,9 +322,13 @@ def build():
     section_heading(doc, "5. BUSINESS IMPACT", space_before=3)
     body_paragraph(doc,
         "This is a mix-shift monitor, not a scored backtest: it flags which companies are genuinely "
-        "redirecting hiring toward AI/ML versus which show noisy, non-directional patterns — and, updating "
-        "quarterly from a public filing, it can catch a shift (or reversal) before it's discussed on an "
-        "earnings call.", size=8.2)
+        "redirecting hiring toward AI/ML versus which show noisy, non-directional patterns. Where it wins "
+        "and loses on timing, honestly: for heavily covered mega-caps the news leads the data — Meta's "
+        "hiring freeze was reported Aug 2025, ~3 months before filings would show it. The edge is where the "
+        "shift isn't newsworthy: Pinterest's structural break (Oct-Dec 2023 filings) was visible by Feb "
+        "2024, roughly eight months before the Performance+ launch and a year before management called 2024 "
+        "\"transformative\" — and a hiring-mix shift is itself disclosed nowhere else in the public record.",
+        size=8.2)
 
     # 6. INVESTMENT RECOMMENDATION
     section_heading(doc, "6. INVESTMENT RECOMMENDATION", space_before=3)
@@ -370,6 +378,14 @@ def build():
     appendix_head.paragraph_format.space_after = Pt(1)
     add_run(appendix_head, "APPENDIX — EXTENDED BREAKOUT SCAN (held out of Section 6, not fully confirmed)",
             bold=True, size=8.2, color=INK_PRIMARY)
+    body_paragraph(doc,
+        "Screening ~2,000 companies for their single biggest quarterly jump invites false positives, so the "
+        "base rate was measured directly: the screen flags 46 companies with a ≥20-point share jump, but a "
+        "null simulation in which no company ever changes its hiring mix (500 runs, binomial noise around "
+        "each company's own long-run AI share, same filing volumes and eligibility rules) still produces "
+        "~28 flags on average (90% range 21-36). Roughly 60% of screen hits are therefore expected to be "
+        "noise — which is why nothing from this screen is reported without a primary-source check, and why "
+        "the unconfirmed cases below are disclosed rather than dropped.", size=7.6, space_after=3)
     stats_table(doc,
         ["Ticker / Company", "Breakout Qtr (cal.)", "Share Jump", "N", "Validation note"],
         APPENDIX_ROWS, [1.1, 1.05, 0.85, 0.35, 3.85], body_size=6.8, header_size=7.0)
